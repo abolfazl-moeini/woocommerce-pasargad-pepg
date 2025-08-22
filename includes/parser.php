@@ -43,6 +43,10 @@ function post2https($fields_arr, $url)
     //open connection
     $ch = curl_init();
 
+	/**
+	 * @FIX SSL Verification
+	 */
+
     //set the url, number of POST vars, POST data
     curl_setopt($ch, CURLOPT_URL, $url);
     curl_setopt($ch, CURLOPT_POST, count($fields_arr));

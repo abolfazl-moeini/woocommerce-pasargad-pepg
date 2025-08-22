@@ -1,6 +1,9 @@
 <?php
 require_once("rsa.class.php");
 
+/**
+ * @FIX unused
+ */
 class RSAProcessor
 {
     private $public_key = null;

@@ -58,6 +58,10 @@ function woocommerce_pasargad_payment_init()
             $this->cancelled_massage = __($this->settings['cancelled_massage'], 'woocommerce');
             $this->msg['message'] = '';
             $this->msg['class'] = '';
+
+	        /**
+	         * FIX: CVE-2023-2745 v6.2
+	         */
             self::$base_url = __($this->settings['base_url'], 'woocommerce');
 
             $this->is_finish_order  = $this->settings['is_finish_order'];
@@ -185,6 +189,11 @@ function woocommerce_pasargad_payment_init()
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => '',
                 CURLOPT_MAXREDIRS => 10,
+
+	                /**
+	                 * @FIX TimeOut
+	                 * CURLOPT_FOLLOWLOCATION ISSUE
+	                 */
                 CURLOPT_TIMEOUT => 0,
                 CURLOPT_FOLLOWLOCATION => true,
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
@@ -429,6 +438,9 @@ function woocommerce_pasargad_payment_init()
             return $response;
         }
 
+	    /**
+	     * @FIX unused
+	     */
         public static function PecReservoir($type, $params)
         {
             $post = "type=$type";
@@ -546,6 +558,9 @@ function woocommerce_pasargad_payment_init()
         {
             if ($url != '') {
                 if (headers_sent()) {
+	                /**
+	                 * @FIX: escape
+	                 */
                     echo '<script type="text/javascript">window.location.assign("' . $url . '")</script>';
                 } else {
                     header("Location: $url");
@@ -563,6 +578,11 @@ function woocommerce_pasargad_payment_init()
             );
         }
 
+	    /**
+	     * @param $str
+	     * FIXME: Algorithmn
+	     * @return string
+	     */
         public static function removeNoNumber($str){
             $result = "";
             for($i=0; $i < strlen($str); $i++)
